@@ -1,13 +1,50 @@
-# grafta's website
+<p align="center">
+  <a href="https://grafta.design/">
+    <img src="https://raw.githubusercontent.com/n0ss4/grafta/main/.github/readme/icon.svg" width="80" height="80" alt="grafta logo" />
+  </a>
+</p>
 
-The site at [grafta.design](https://grafta.design) for
-[grafta](https://github.com/n0ss4/grafta). React 19 and TypeScript on Vite,
-every page pre-rendered to HTML by React Router (`ssr: false`, `prerender`),
-served by a Cloudflare Worker with static assets (`wrangler.jsonc`).
+<h1 align="center">grafta-web</h1>
 
-The site builds from grafta's repository, cloned beside this one
-(`../grafta`) or wherever `GRAFTA` points. `npm run sync`, run before `dev`,
-`build`, `typecheck`, `lint` and `test`, copies what it needs from there.
+<p align="center">The website for grafta, at grafta.design.</p>
+
+<p align="center">
+  <a href="https://grafta.design/"><strong>Website</strong></a>&ensp;
+  <a href="#run-it">Run it</a>&ensp;
+  <a href="#where-each-fact-lives">Where each fact lives</a>&ensp;
+  <a href="#adding-a-section">Adding a section</a>&ensp;
+  <a href="https://github.com/n0ss4/grafta">grafta</a>
+</p>
+
+<p align="center">
+  <a href="https://grafta.design/">
+    <img src="public/card.png" width="100%" alt="The grafta logo above the words Talk to your Figma. From the AI you already use. Free and open source. Below, the icons of five AI apps and an arrow to the Figma logo." />
+  </a>
+</p>
+
+**The site that presents [grafta](https://github.com/n0ss4/grafta) and its
+tools.** Every page is pre-rendered to HTML and served by Cloudflare. The tool
+list, the changelog, the pictures and the browser reader are not written here:
+they are copied from grafta's repository at build time, so the site shows what
+grafta's last release does.
+
+## What's on the site
+
+- **[Home](https://grafta.design/)**: what grafta does and how to install it.
+- **[Tools](https://grafta.design/tools)**: every tool and its arguments.
+- **[Open](https://grafta.design/open)**: a `.fig` read in the browser, by
+  grafta compiled to WebAssembly. Nothing is sent anywhere.
+- **[Changelog](https://grafta.design/changelog)**: grafta's releases.
+
+## Run it
+
+React 19 and TypeScript on Vite. React Router pre-renders each route
+(`ssr: false`, `prerender`), and a Cloudflare Worker serves the result as
+static assets (`wrangler.jsonc`).
+
+The site builds from grafta's repository, cloned beside this one (`../grafta`)
+or wherever `GRAFTA` points. `npm run sync`, run before `dev`, `build`,
+`typecheck`, `lint` and `test`, copies what it needs from there.
 
 ```bash
 git clone https://github.com/n0ss4/grafta.git ../grafta
@@ -22,8 +59,9 @@ npm run lighthouse           # budgets: ≥ 95 in each category, ≤ 150 KB of s
 ```
 
 `.github/workflows/site.yml` runs all of it on each pull request, and on
-`main` deploys with `wrangler deploy`. It runs each day too, so the site
-follows a grafta release.
+`main` deploys with `wrangler deploy`. It also runs each day, so the site
+follows a grafta release. A change that touches only `README.md` or
+`AGENTS.md` runs nothing.
 
 ## Where each fact lives
 
@@ -36,11 +74,20 @@ follows a grafta release.
 | The browser reader                       | grafta's `target/web-reader/`                                                          | grafta's `scripts/web-reader.sh`, from its crates                |
 
 The Markdown renderer runs in a route loader at build time only; it does not
-reach the browser.
+reach the browser. A change to a tool's words is made in grafta, never in
+`src/generated/`.
 
 ## Adding a section
 
-Write its words in `src/content/` (`editorial.ts` for the home page's), its
-component in `src/components/home/`, its Figma-inspired decoration in
-`src/components/figma/`, and place it in `src/routes/home.tsx`. Add a sidecar
-test when it has behaviour.
+Write its words in `src/content/`, typed by `src/content/types.ts`, its
+component in `src/components/home/` (sections share `Section.tsx`), and place
+it in `src/routes/home.tsx`. Add a sidecar test when it has behaviour.
+
+## Contributing
+
+Read [AGENTS.md](AGENTS.md): the checks to run before a pull request, and the
+rules every page keeps. Branch from `main`; pull requests go into `main`, which
+deploys to grafta.design. Changes to grafta itself go to
+[n0ss4/grafta](https://github.com/n0ss4/grafta).
+
+grafta is not affiliated with Figma.
