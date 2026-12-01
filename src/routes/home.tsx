@@ -7,7 +7,7 @@ import { Hero } from "~/components/home/Hero";
 import { Install } from "~/components/home/Install";
 import { Live } from "~/components/home/Live";
 import { Questions } from "~/components/home/Questions";
-import { meta as pageMeta, SITE } from "~/lib/seo";
+import { CARD, meta as pageMeta, SITE } from "~/lib/seo";
 import type { Route } from "./+types/home";
 
 export const meta: Route.MetaFunction = () => [
@@ -28,7 +28,7 @@ export const meta: Route.MetaFunction = () => [
       applicationCategory: "DeveloperApplication",
       operatingSystem: "macOS, Linux, Windows",
       license: "https://opensource.org/licenses/MIT",
-      image: `${SITE}/assets/card.png`,
+      image: CARD,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       sameAs: ["https://github.com/n0ss4/grafta"],
     },

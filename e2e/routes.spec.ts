@@ -8,7 +8,7 @@ for (const path of [
   "install.ps1",
   "snapshot.js",
   "snapshot.sh",
-  "assets/card.png",
+  "card.png",
   "brand/mark.svg",
   "robots.txt",
   "sitemap.xml",

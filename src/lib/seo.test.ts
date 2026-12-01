@@ -5,7 +5,7 @@ describe("meta", () => {
   const tags = meta({ title: "T", description: "D", path: "/tools/" });
 
   it("names the card by an absolute address", () => {
-    expect(CARD).toBe("https://grafta.design/assets/card.png");
+    expect(CARD).toBe("https://grafta.design/card.png");
     expect(tags).toContainEqual({ property: "og:image", content: CARD });
     expect(tags).toContainEqual({ name: "twitter:image", content: CARD });
   });
