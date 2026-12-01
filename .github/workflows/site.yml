@@ -1,0 +1,71 @@
+# The website: types, lint, tests, the pre-rendered build, the browser's view
+# of it (routes, keyboard, scripts off, axe, Lighthouse), and from main, the
+# deploy to Cloudflare at grafta.design.
+#
+# The site builds from grafta's main: its changelog, tool list, pictures,
+# brand, sample, install and snapshot scripts, and the browser reader compiled
+# from its crates (scripts/sync-public.mjs). Run each day, the site follows a
+# grafta release without a token in grafta to start it.
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    env:
+      GRAFTA: ${{ github.workspace }}/../grafta
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: grafta
+        run: git clone --depth 1 --branch main https://github.com/n0ss4/grafta.git "$GRAFTA"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # The browser reader, which /open/ runs, built from grafta's crates.
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: ${{ github.workspace }}/../grafta -> target
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: |
+          "$GRAFTA/scripts/install-binaryen.sh" "$RUNNER_TEMP/binaryen"
+          echo "$RUNNER_TEMP/binaryen/bin" >> "$GITHUB_PATH"
+      - run: |
+          pinned=$(sed -n 's/^wasm-bindgen = "=\(.*\)"/\1/p' "$GRAFTA/Cargo.toml")
+          wasm-bindgen --version 2>/dev/null | grep -q " $pinned$" || cargo install wasm-bindgen-cli --version "$pinned" --locked
+      - run: '"$GRAFTA/scripts/web-reader.sh"'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: python3 scripts/check-public-figures.py
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: npm run lighthouse
+      - name: Deploy
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy

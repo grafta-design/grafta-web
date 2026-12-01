@@ -1,0 +1,21 @@
+node_modules/
+build/
+.react-router/
+playwright-report/
+test-results/
+.lighthouseci/
+.wrangler/
+
+# Copied from grafta by scripts/sync-public.mjs.
+/public/assets/
+/public/brand/
+/public/sample/
+/public/install.sh
+/public/install.ps1
+/public/snapshot.js
+/public/snapshot.sh
+/public/reader/
+/src/generated/
+
+# Tracked even where a global ignore names lib/ directories.
+!/src/lib/
