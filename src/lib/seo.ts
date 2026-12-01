@@ -1,7 +1,7 @@
 // The site's address and the metadata every page carries: canonical, Open
-// Graph and Twitter, with the social card grafta draws (docs/showcase/card.py).
+// Graph and Twitter, with the social card (public/card.png).
 export const SITE = "https://grafta.design";
-export const CARD = `${SITE}/assets/card.png`;
+export const CARD = `${SITE}/card.png`;
 
 export interface PageMeta {
   title: string;
@@ -27,12 +27,11 @@ export function meta({ title, description, path }: PageMeta): Descriptor[] {
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:image", content: CARD },
-    { property: "og:image:width", content: "1200" },
-    { property: "og:image:height", content: "630" },
+    { property: "og:image:width", content: "2560" },
+    { property: "og:image:height", content: "1280" },
     {
       property: "og:image:alt",
-      content:
-        "grafta: your agent inside real Figma files. A local .fig with named, editable layers, drawn by grafta.",
+      content: "grafta: Talk to your Figma. From the AI you already use. Free and open source.",
     },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },

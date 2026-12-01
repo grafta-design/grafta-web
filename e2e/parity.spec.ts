@@ -13,7 +13,7 @@ test("the home page keeps its products, questions and metadata", async ({ page }
   await expect(
     page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "FAQ" }),
   ).toHaveAttribute("href", "#faq");
-  const card = "https://grafta.design/assets/card.png";
+  const card = "https://grafta.design/card.png";
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", card);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", card);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://grafta.design/");
