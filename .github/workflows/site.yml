@@ -6,12 +6,17 @@
 # brand, sample, install and snapshot scripts, and the browser reader compiled
 # from its crates (scripts/sync-public.mjs). Run each day, the site follows a
 # grafta release without a token in grafta to start it.
+#
+# A change only to the repository's own notes (README.md, AGENTS.md) changes no
+# page, so it neither builds the site nor deploys it.
 name: site
 
 on:
   pull_request:
+    paths-ignore: [README.md, AGENTS.md]
   push:
     branches: [main]
+    paths-ignore: [README.md, AGENTS.md]
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
