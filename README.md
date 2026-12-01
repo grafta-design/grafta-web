@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://grafta.design/">
-    <img src="https://raw.githubusercontent.com/n0ss4/grafta/main/.github/readme/icon.svg" width="80" height="80" alt="grafta logo" />
+    <img src=".github/readme/icon.svg" width="80" height="80" alt="grafta logo" />
   </a>
 </p>
 
