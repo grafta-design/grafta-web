@@ -30,7 +30,7 @@ export const meta: Route.MetaFunction = () => [
       license: "https://opensource.org/licenses/MIT",
       image: CARD,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      sameAs: ["https://github.com/n0ss4/grafta"],
+      sameAs: ["https://github.com/grafta-design/grafta"],
     },
   },
 ];
