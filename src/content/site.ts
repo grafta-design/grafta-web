@@ -1,6 +1,6 @@
 import type { FooterColumn, Link } from "./types";
 
-export const GITHUB = "https://github.com/n0ss4/grafta";
+export const GITHUB = "https://github.com/grafta-design/grafta";
 const blob = `${GITHUB}/blob/main`;
 
 export const nav: Link[] = [

@@ -2,7 +2,7 @@
 
 grafta's website, at grafta.design. How it builds and where each fact lives:
 [README.md](README.md). grafta itself is
-[n0ss4/grafta](https://github.com/n0ss4/grafta); this repository holds no part
+[grafta-design/grafta](https://github.com/grafta-design/grafta); this repository holds no part
 of it, only copies made at build time.
 
 ## Before proposing a change

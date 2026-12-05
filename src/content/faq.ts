@@ -24,7 +24,7 @@ export const faq: FaqEntry[] = [
   {
     question: "How accurate are the pictures?",
     answer:
-      "Close, not Figma's own: `render_node` draws with the fonts on your machine, and with the design's font installed most lines lay out within 2% of Figma's width. Some things are not drawn exactly, such as two blend modes and noise effects, and an instance does not lay out again when an overridden text changes its width. The caption names most of what it approximated; see the [roadmap](https://github.com/n0ss4/grafta/blob/main/docs/ROADMAP.md).",
+      "Close, not Figma's own: `render_node` draws with the fonts on your machine, and with the design's font installed most lines lay out within 2% of Figma's width. Some things are not drawn exactly, such as two blend modes and noise effects, and an instance does not lay out again when an overridden text changes its width. The caption names most of what it approximated; see the [roadmap](https://github.com/grafta-design/grafta/blob/main/docs/ROADMAP.md).",
   },
   {
     question: "Which files can it open?",
@@ -39,7 +39,7 @@ export const faq: FaqEntry[] = [
   {
     question: "What can't it do yet?",
     answer:
-      "Auto-layout grids, component slots, boolean operations, prototyping, Dev Mode annotations and properties on variants. It edits only the variables and styles it made itself. It needs a `.fig` you have to start a new file, and an open file costs memory: 1.3 GB for a 57 MB file, 5.5 GB for an 86 MB one. See the [roadmap](https://github.com/n0ss4/grafta/blob/main/docs/ROADMAP.md).",
+      "Auto-layout grids, component slots, boolean operations, prototyping, Dev Mode annotations and properties on variants. It edits only the variables and styles it made itself. It needs a `.fig` you have to start a new file, and an open file costs memory: 1.3 GB for a 57 MB file, 5.5 GB for an 86 MB one. See the [roadmap](https://github.com/grafta-design/grafta/blob/main/docs/ROADMAP.md).",
   },
   {
     question: "What if Figma changes its file format?",

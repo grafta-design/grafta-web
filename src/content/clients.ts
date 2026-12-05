@@ -13,7 +13,7 @@ export const clients: Client[] = [
     group: "app",
     name: "Claude Desktop",
     kind: "download",
-    snippet: "https://github.com/n0ss4/grafta/releases/latest/download/grafta.mcpb",
+    snippet: "https://github.com/grafta-design/grafta/releases/latest/download/grafta.mcpb",
     note: "Download it and open it: Claude Desktop installs it from Settings → Extensions. No terminal, no Node.js. The binary is not signed, so your system may ask first.",
     tryNote:
       "Say where the file is, like ~/Downloads/design.fig. A file uploaded to the chat lives in Claude's cloud, so Claude copies it to a folder on your Mac that you allow, and grafta opens it there.",
@@ -24,7 +24,7 @@ export const clients: Client[] = [
     group: "app",
     name: "Claude Code",
     kind: "command",
-    snippet: "/plugin install grafta --marketplace n0ss4/grafta",
+    snippet: "/plugin install grafta --marketplace grafta-design/grafta",
     note: `In Claude Code. Registers the server and teaches the model to use it. ${NODE}`,
   },
   {
@@ -33,7 +33,7 @@ export const clients: Client[] = [
     group: "app",
     name: "ChatGPT desktop",
     kind: "command",
-    snippet: "codex plugin marketplace add n0ss4/grafta@main && codex plugin add grafta@grafta",
+    snippet: "codex plugin marketplace add grafta-design/grafta@main && codex plugin add grafta@grafta",
     note: `In a terminal, then restart the app. Or in the app: Settings → MCP servers → Add server → STDIO, with the command npx -y grafta mcp. Desktop only: ChatGPT on the web reads no local server. ${NODE} Not yet tried by us.`,
   },
   {
@@ -81,7 +81,7 @@ export const clients: Client[] = [
     group: "program",
     name: "macOS and Linux",
     kind: "command",
-    snippet: "curl -fsSL https://raw.githubusercontent.com/n0ss4/grafta/main/install.sh | sh",
+    snippet: "curl -fsSL https://raw.githubusercontent.com/grafta-design/grafta/main/install.sh | sh",
     note: `One self-contained binary, not signed. ${then}`,
   },
   {
@@ -90,7 +90,7 @@ export const clients: Client[] = [
     group: "program",
     name: "Homebrew",
     kind: "command",
-    snippet: "brew install n0ss4/tap/grafta",
+    snippet: "brew install grafta-design/tap/grafta",
     note: then,
   },
   {
@@ -99,7 +99,7 @@ export const clients: Client[] = [
     group: "program",
     name: "Windows",
     kind: "command",
-    snippet: "irm https://raw.githubusercontent.com/n0ss4/grafta/main/install.ps1 | iex",
+    snippet: "irm https://raw.githubusercontent.com/grafta-design/grafta/main/install.ps1 | iex",
     note: `PowerShell. Not signed, so SmartScreen may warn. Built and tested in CI, not yet tried by hand. ${then}`,
   },
   {
@@ -119,6 +119,6 @@ export const firstRequest = "Using grafta, what's in design.fig?";
 /** grafta's panel for Figma's desktop app, as docs/guides/in-figma.md gives it. */
 export const panel = {
   file: "grafta-figma-plugin.zip",
-  href: "https://github.com/n0ss4/grafta/releases/latest/download/grafta-figma-plugin.zip",
+  href: "https://github.com/grafta-design/grafta/releases/latest/download/grafta-figma-plugin.zip",
 };
 export const panelRequest = "Using grafta, what have I selected in Figma?";

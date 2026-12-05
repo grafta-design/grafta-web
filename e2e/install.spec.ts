@@ -14,7 +14,7 @@ test("the section offers the apps in two groups, Claude Desktop first, and its d
   await expect(get.getByRole("button", { name: "Claude Desktop" })).toHaveAttribute("aria-pressed", "true");
   await expect(
     get.getByRole("region", { name: "Install it in Claude Desktop" }).getByRole("link", { name: "Download" }),
-  ).toHaveAttribute("href", "https://github.com/n0ss4/grafta/releases/latest/download/grafta.mcpb");
+  ).toHaveAttribute("href", "https://github.com/grafta-design/grafta/releases/latest/download/grafta.mcpb");
 });
 
 test("choosing an app shows its step, and one press copies it", async ({ page, context, browserName }) => {
@@ -33,7 +33,7 @@ test("choosing an app shows its step, and one press copies it", async ({ page, c
   await get.getByRole("button", { name: "Claude Code" }).click();
   await get.getByRole("button", { name: "Copy line" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "/plugin install grafta --marketplace n0ss4/grafta",
+    "/plugin install grafta --marketplace grafta-design/grafta",
   );
 });
 
@@ -42,7 +42,7 @@ test("the panel's step says each step, with its download and Figma's menus", asy
   const get = page.locator("#get");
   await expect(get.getByRole("link", { name: "Download" }).nth(1)).toHaveAttribute(
     "href",
-    "https://github.com/n0ss4/grafta/releases/latest/download/grafta-figma-plugin.zip",
+    "https://github.com/grafta-design/grafta/releases/latest/download/grafta-figma-plugin.zip",
   );
   for (const text of ["Import plugin from manifest…", "manifest.json", "Allow"]) {
     await expect(get).toContainText(text);

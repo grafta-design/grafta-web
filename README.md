@@ -13,7 +13,7 @@
   <a href="#run-it">Run it</a>&ensp;
   <a href="#where-each-fact-lives">Where each fact lives</a>&ensp;
   <a href="#adding-a-section">Adding a section</a>&ensp;
-  <a href="https://github.com/n0ss4/grafta">grafta</a>
+  <a href="https://github.com/grafta-design/grafta">grafta</a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
   </a>
 </p>
 
-**The site that presents [grafta](https://github.com/n0ss4/grafta) and its
+**The site that presents [grafta](https://github.com/grafta-design/grafta) and its
 tools.** Every page is pre-rendered to HTML and served by Cloudflare. The tool
 list, the changelog, the pictures and the browser reader are not written here:
 they are copied from grafta's repository at build time, so the site shows what
@@ -47,7 +47,7 @@ or wherever `GRAFTA` points. `npm run sync`, run before `dev`, `build`,
 `typecheck`, `lint` and `test`, copies what it needs from there.
 
 ```bash
-git clone https://github.com/n0ss4/grafta.git ../grafta
+git clone https://github.com/grafta-design/grafta.git ../grafta
 (cd ../grafta && scripts/web-reader.sh)   # the browser reader /open/ runs; needs Rust, wasm-bindgen and wasm-opt
 npm ci
 npm run dev                  # http://localhost:5173/
@@ -88,6 +88,6 @@ it in `src/routes/home.tsx`. Add a sidecar test when it has behaviour.
 Read [AGENTS.md](AGENTS.md): the checks to run before a pull request, and the
 rules every page keeps. Branch from `main`; pull requests go into `main`, which
 deploys to grafta.design. Changes to grafta itself go to
-[n0ss4/grafta](https://github.com/n0ss4/grafta).
+[grafta-design/grafta](https://github.com/grafta-design/grafta).
 
 grafta is not affiliated with Figma.
